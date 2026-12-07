@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 44"><defs>
+<linearGradient id="clay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2733C"/><stop offset="1" stop-color="#7A2E14"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFD97A" stop-opacity=".95"/><stop offset=".35" stop-color="#FFB547" stop-opacity=".45"/><stop offset="1" stop-color="#FF9A2E" stop-opacity="0"/></radialGradient>
+<linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF7A1A"/><stop offset=".45" stop-color="#FFC233"/><stop offset="1" stop-color="#FFF6D0"/></linearGradient>
+<g id="dy"><circle cx="13" cy="-16" r="22" fill="url(#glow)"/>
+<path d="M-20 -6C-20 6-8 12 2 12C12 12 20 6 24 -4L18 -5C10 -2 0 -1-20 -6Z" fill="url(#clay)"/>
+<ellipse cx="-1" cy="-5.5" rx="19" ry="2.6" fill="#4A1C0C"/>
+<path d="M-15 1C-6 6 8 6 16 0" fill="none" stroke="#F2C35A" stroke-width="1.1" stroke-dasharray="1.6 2.2"/>
+<path class="fl" d="M18 -6C21 -10 20.5 -15 18 -20C15.5 -15 15 -10 18 -6Z" fill="url(#flame)"/></g></defs><g fill="#C8923A"><path d="M14 22L140 20.8V23.2Z"/><path d="M346 22L220 20.8V23.2Z"/>
+<circle cx="8" cy="22" r="2.2"/><circle cx="352" cy="22" r="2.2"/><circle cx="148" cy="22" r="2.6"/><circle cx="212" cy="22" r="2.6"/></g>
+<use href="#dy" transform="translate(176 30) scale(.85)"/></svg>
