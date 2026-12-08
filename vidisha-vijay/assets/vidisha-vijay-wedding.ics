@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Creative Concepts//Vidisha and Vijay Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:vidisha-vijay-20270131@creativeconcepts
+DTSTAMP:20261017T110900Z
+DTSTART:20270131T130000Z
+DTEND:20270131T183000Z
+SUMMARY:Vidisha Rai & Vijay Rai — Wedding
+LOCATION:Hotel de Paris\, Varanasi
+DESCRIPTION:Wedding: 6:30 pm onwards. Dinner: 7 pm to 12 am.
+END:VEVENT
+END:VCALENDAR
