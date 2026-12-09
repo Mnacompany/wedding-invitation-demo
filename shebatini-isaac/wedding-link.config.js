@@ -154,7 +154,11 @@
         size = size * 560 / ctx.measureText(L.join('')).actualBoundingBoxAscent;
         font();
         var over = 0.06 * size, wide = (ctx.measureText(L[0]).width + ctx.measureText(L[1]).width - over) * sx;
-        if (wide > 800) { size *= 800 / wide; font(); over = 0.06 * size; }
+        // while the preview cards are made (make-cards.mjs sets window.__nt), the letters keep their full size and the
+        // rule goes with the card, which applies it to the couple's own initials (else the stand-in "W X", which are
+        // wide, would make every card's monogram small)
+        if (window.__nt) ctx.canvas.__ntFit = { maxWidth: 800, top: 336 };
+        else if (wide > 800) { size *= 800 / wide; font(); over = 0.06 * size; }
         var w0 = ctx.measureText(L[0]).width, mt = ctx.measureText(L.join(''));
         wide = (w0 + ctx.measureText(L[1]).width - over) * sx;
         var top = 336, base = top + mt.actualBoundingBoxAscent, left = 800 - wide / 2;
