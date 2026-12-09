@@ -138,7 +138,7 @@ function startRosePetals(){
 
 // Countdown to Friday, 30 October 2026, 4:30 PM local device time
 function updateCountdown(){
-  const target=new Date(2026,9,30,16,30,0).getTime();
+  const target=new Date(2026,9,30+(window.WL?WL.shift:0),16,30,0).getTime();
   const diff=Math.max(0,target-Date.now());
   const vals={days:Math.floor(diff/86400000),hours:Math.floor(diff%86400000/3600000),minutes:Math.floor(diff%3600000/60000),seconds:Math.floor(diff%60000/1000)};
   Object.entries(vals).forEach(([id,v])=>document.getElementById(id).textContent=String(v).padStart(2,'0'));

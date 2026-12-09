@@ -241,7 +241,7 @@
 
   // weddingDate IS the Vivaah ceremony's date - every other rite below is
   // scheduled relative to it, in the order the rites actually run.
-  const WEDDING_ISO = isoDaysFromNow(15);
+  const WEDDING_ISO = (window.WL&&WL.date)||isoDaysFromNow(15);
 
   const DEFAULTS = {
     version: 1,
@@ -254,13 +254,13 @@
     // newlines here are those same breaks and nl2br puts them back, so an
     // invitation nobody has touched still renders exactly as it always did.
     introNote: 'We cordially invite you to\ngrace the auspicious\noccasion of the marriage\nof…',
-    bride: 'Ankita',
-    groom: 'Kaushik',
+    bride: (window.WL&&WL.bride)||'Ankita',
+    groom: (window.WL&&WL.groom)||'Kaushik',
     parents: {
       cards: [
         {
           enabled: true,
-          name: 'Chi. Kaushik Sharma',
+          name: (window.WL?WL.t:String)('Chi. Kaushik Sharma'),
           childLabel: 'Son of',
           parentA: 'Shri Ramesh Chandra Sharma',
           parentB: 'Smt. Sunita Sharma',
@@ -273,7 +273,7 @@
         },
         {
           enabled: true,
-          name: 'Sau. Ka. Ankita Mehta',
+          name: (window.WL?WL.t:String)('Sau. Ka. Ankita Mehta'),
           childLabel: 'Daughter of',
           parentA: 'Shri Vikram Mehta',
           parentB: 'Smt. Nandini Mehta',

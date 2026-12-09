@@ -172,7 +172,7 @@
   // The wedding date IS the Vivaah date - every other rite is scheduled
   // relative to it, in the order the rites actually run (the same offsets the
   // editor re-applies when the host moves the date).
-  const VIVAAH_ISO = isoDaysFromNow(15);
+  const VIVAAH_ISO = (window.WL&&WL.date)||isoDaysFromNow(15);
 
   /**
    * The frames a gallery starts with. How many of them are taken depends on who
@@ -207,11 +207,11 @@
 
     invocation: { symbol: 'ganesha', religion: 'hindu', script: 'devanagari', custom: '' },
 
-    brideName: 'Ankita',
-    groomName: 'Kaushik',
+    brideName: (window.WL&&WL.bride)||'Ankita',
+    groomName: (window.WL&&WL.groom)||'Kaushik',
     // Derived (see syncDerived) - kept flat for the platform's own EventData.
-    title: 'Ankita & Kaushik',
-    hostNames: ['Ankita', 'Kaushik'],
+    title: (window.WL?WL.t:String)('Ankita & Kaushik'),
+    hostNames: [(window.WL&&WL.bride)||'Ankita', (window.WL&&WL.groom)||'Kaushik'],
 
     // The gate's card, under the invocation.
     introNote: 'we cordially invite you to grace the auspicious occasion of the marriage of…',
@@ -225,7 +225,7 @@
     // off, so removing one is reversible.
     groomFamily: {
       enabled: true,
-      name: 'Chi. Kaushik Sharma',
+      name: (window.WL?WL.t:String)('Chi. Kaushik Sharma'),
       relLabel: 'Son of',
       parentA: 'Shri Ramesh Chandra Sharma',
       parentB: 'Smt. Sunita Sharma',
@@ -237,7 +237,7 @@
     },
     brideFamily: {
       enabled: true,
-      name: 'Kum. Ankita Verma',
+      name: (window.WL?WL.t:String)('Kum. Ankita Verma'),
       relLabel: 'Daughter of',
       parentA: 'Shri Rajesh Kumar Verma',
       parentB: 'Smt. Meera Verma',

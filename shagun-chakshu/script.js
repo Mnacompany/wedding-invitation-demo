@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (doorSealBtn) doorSealBtn.addEventListener('click', openRoyalDoor);
 
   // 2. LIVE COUNTDOWN TIMER
-  const destination = new Date('2026-11-23T11:00:00').getTime();
+  const destination = new Date((window.WL ? WL.d : String)('2026-11-23T11:00:00')).getTime();
 
   function updateCountdown() {
     const now = new Date().getTime();

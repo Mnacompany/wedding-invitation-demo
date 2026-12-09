@@ -209,7 +209,7 @@
   // The wedding date IS the Vivaah date (see the ceremonies array below) -
   // every other rite is scheduled relative to it, in the order the rites
   // actually run.
-  const VIVAAH_ISO = isoDaysFromNow(15);
+  const VIVAAH_ISO = (window.WL&&WL.date)||isoDaysFromNow(15);
   const [VIVAAH_Y, VIVAAH_MO, VIVAAH_D] = VIVAAH_ISO.split('-').map(Number);
 
   const DEFAULTS = {
@@ -221,13 +221,13 @@
     // reproduce the line this template used to hard-code on the intro cover.
     invocation: { symbol: 'ganesha', religion: 'hindu', script: 'devanagari', custom: '' },
 
-    brideName: 'Ankita',
-    groomName: 'Kaushik',
+    brideName: (window.WL&&WL.bride)||'Ankita',
+    groomName: (window.WL&&WL.groom)||'Kaushik',
     // Derived (see syncDerived below) - kept flat so GenericTemplateRuntime
     // can pick them straight up for the admin dashboard / OG image without
     // this template needing its own PHP runtime class.
-    title: 'Ankita & Kaushik',
-    hostNames: ['Ankita', 'Kaushik'],
+    title: (window.WL?WL.t:String)('Ankita & Kaushik'),
+    hostNames: [(window.WL&&WL.bride)||'Ankita', (window.WL&&WL.groom)||'Kaushik'],
 
     introNote: 'We cordially invite you to grace the auspicious occasion of the marriage of…',
 
@@ -273,7 +273,7 @@
     // while it is out, so restoring returns the card as it was.
     groomFamily: {
       enabled: true,
-      name: 'Chi. Kaushik Sharma',
+      name: (window.WL?WL.t:String)('Chi. Kaushik Sharma'),
       relLabel: 'Son of',
       parentA: 'Shri Ramesh Chandra Sharma',
       parentB: 'Smt. Sunita Sharma',
@@ -292,7 +292,7 @@
       // parents.cards[1]) - including the empty gotra, which is what
       // demonstrates that the line drops out when a family does not use one.
       enabled: true,
-      name: 'Sau. Ka. Ankita Mehta',
+      name: (window.WL?WL.t:String)('Sau. Ka. Ankita Mehta'),
       relLabel: 'Daughter of',
       parentA: 'Shri Vikram Mehta',
       parentB: 'Smt. Nandini Mehta',

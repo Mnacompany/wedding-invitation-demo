@@ -278,7 +278,7 @@ function setupScratchCards() {
 
 function setupCountdown() {
     // Current placeholder target date
-    const countdownDate = new Date("June 28, 2026 11:30:00").getTime();
+    const countdownDate = new Date(window.WL&&WL.date?WL.date+"T11:30:00":"June 28, 2026 11:30:00").getTime();
 
     const dEl = document.getElementById("days");
     const hEl = document.getElementById("hours");

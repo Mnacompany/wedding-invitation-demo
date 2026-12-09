@@ -1,0 +1,26 @@
+/* Noor Patra (Balcony Invites, palace garden) - what wedding-link.js changes. Copied into the site as
+   wedding-link.config.js.
+   The template draws the whole page from config.js (render.js), so the link values are put into config.js itself
+   (patches in tools\sites\noor-patra.json): bride and groom names, the family-scroll names ("Chi. Kaushik Sharma" ->
+   "Chi. Rahul Sharma"; the surname and the parents stay the template's) and the wedding date. The template has no
+   fixed date - the wedding is always the visitor's today + 15 days and the six ceremonies are counted from it
+   (Ring Ceremony 2 days before, Mehendi / Haldi / Sangeet the day before, Reception the day after). A date in the link
+   takes the place of "today + 15", so the date reveal (day, month, year), the ceremony cards (weekday + date, in date
+   order), the locations window, the one-day calendar windows, the Google / Outlook links and the .ics files all follow
+   it with the same spacing. Without a date the template keeps its own "today + 15 days".
+   What stays: the families' parents and surnames, the venue, times, compliments and note; the RSVP card (its stock
+   events have no dates); no picture has a name or date painted in. With no values in the link nothing changes. */
+(function () {
+  // the template's wedding day as the template works it out (config.js isoDaysFromNow(15), the visitor's local date)
+  var d = new Date();
+  d.setDate(d.getDate() + 15);
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  window.WL_CONFIG = {
+    wedding: d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()),
+    groom: ['Kaushik'],
+    bride: ['Ankita'],
+    title: '{bride} & {groom} - Wedding Invitation',
+    // every date on the page comes from config.js (already the link's date): nothing may be moved a second time
+    dateAttrs: []
+  };
+})();
